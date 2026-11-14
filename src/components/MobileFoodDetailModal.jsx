@@ -44,7 +44,7 @@ export default function MobileFoodDetailModal({ item, onClose }) {
     >
       {/* Bottom Sheet Container */}
       <div
-        className="w-full max-h-[92vh] bg-white rounded-t-3xl overflow-hidden flex flex-col shadow-2xl border-t border-[#F3EDE2] animate-slide-up"
+        className="w-full max-w-md mx-auto max-h-[92vh] bg-white rounded-t-3xl overflow-hidden flex flex-col shadow-2xl border-t border-[#F3EDE2] animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Subtle Drag Handle Bar */}

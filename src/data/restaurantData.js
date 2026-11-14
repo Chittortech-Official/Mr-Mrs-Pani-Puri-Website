@@ -291,7 +291,7 @@ export const allMenuItems = [
     desc: "Piping hot flaky samosa smashed and layered with chickpeas, tangy amchur, mint green chutney, and sev.",
     isBestseller: true,
     tag: "Must Try",
-    image: "https://images.unsplash.com/photo-1601050690294-397f3c324515?auto=format&fit=crop&w=600&q=80",
+    image: "/food/samosachaat.jpg",
   },
   {
     id: "french-fries-chaat",
@@ -311,7 +311,7 @@ export const allMenuItems = [
     desc: "Edible fried potato basket loaded with spiced potatoes, sprouts, chutneys, and pomegranate jewels.",
     isBestseller: true,
     tag: "Royal Specialty",
-    image: "https://images.unsplash.com/photo-1601050690294-397f3c324515?auto=format&fit=crop&w=600&q=80",
+    image: "/food/dahichaat.jpg",
   },
   {
     id: "combo-chaat",
@@ -363,7 +363,7 @@ export const allMenuItems = [
     price: 50,
     desc: "Crushed flaky samosa bathed in sweet churned curd, tangy tamarind, and zesty green coriander chutney.",
     isBestseller: true,
-    image: "https://images.unsplash.com/photo-1601050690294-397f3c324515?auto=format&fit=crop&w=600&q=80",
+    image: "/food/samosachaat.jpg",
   },
   {
     id: "dahi-french-fries-chaat",
