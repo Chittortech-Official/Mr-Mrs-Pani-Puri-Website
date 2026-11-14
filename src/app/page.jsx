@@ -11,12 +11,14 @@ import {
 import HaldiramHeader from '../components/HaldiramHeader';
 import HaldiramFooter from '../components/HaldiramFooter';
 import FloatingWidgets from '../components/FloatingWidgets';
+import MobileFoodDetailModal from '../components/MobileFoodDetailModal';
 import {
   restaurantInfo, mainCategories, heroPromos, allMenuItems, reviewsData
 } from '../data/restaurantData';
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [selectedFoodItem, setSelectedFoodItem] = useState(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -27,6 +29,12 @@ export default function Home() {
 
   const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % heroPromos.length);
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + heroPromos.length) % heroPromos.length);
+
+  const handleCardClick = (item) => {
+    if (typeof window !== 'undefined' && window.innerWidth < 640) {
+      setSelectedFoodItem(item);
+    }
+  };
 
   // Bestsellers items
   const bestsellers = allMenuItems.filter((item) => item.isBestseller).slice(0, 8);
@@ -158,7 +166,8 @@ export default function Home() {
             {bestsellers.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-[#ECE7DE] hover:border-[#C4161C] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shadow-xs"
+                onClick={() => handleCardClick(item)}
+                className="bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-[#ECE7DE] hover:border-[#C4161C] hover:shadow-xl transition-all duration-300 flex flex-col justify-between group shadow-xs cursor-pointer sm:cursor-default"
               >
                 <div>
                   {/* Food Image */}
@@ -224,6 +233,7 @@ export default function Home() {
                     href={`https://wa.me/${restaurantInfo.whatsapp}?text=${encodeURIComponent(
                       `Hello Mr Mrs Panipuriwala! I would like to order: *${item.name}* (₹${item.price}/-).`
                     )}`}
+                    onClick={(e) => e.stopPropagation()}
                     target="_blank"
                     rel="noreferrer"
                     className="w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2.5 px-2 rounded-lg sm:rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white text-[10px] sm:text-xs font-bold tracking-wider uppercase transition-colors shadow-xs hover:shadow-md"
@@ -455,6 +465,12 @@ export default function Home() {
 
       {/* Footer */}
       <HaldiramFooter />
+
+      {/* Mobile Food Detail Bottom Sheet Modal */}
+      <MobileFoodDetailModal
+        item={selectedFoodItem}
+        onClose={() => setSelectedFoodItem(null)}
+      />
 
     </div>
   );
