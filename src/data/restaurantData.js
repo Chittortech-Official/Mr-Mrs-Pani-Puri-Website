@@ -353,7 +353,7 @@ export const allMenuItems = [
     name: "Dahi Aloo Tikki Chaat",
     price: 50,
     desc: "Crisp potato patty topped with generous swirls of thick creamy yoghurt, saunth chutney, and roasted cumin.",
-    image: "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=600&q=80",
+    image: "/food/dahichaat.jpg",
   },
   {
     id: "dahi-samosa-chaat",
@@ -382,7 +382,7 @@ export const allMenuItems = [
     price: 60,
     desc: "Crispy deep-fried basket stuffed with savory fillings, flooded with creamy sweet dahi, sev, and pomegranate.",
     isBestseller: true,
-    image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80",
+    image: "/food/dahichaat.jpg",
   },
   {
     id: "dahi-bhalla-papdi-chaat",
@@ -413,7 +413,7 @@ export const allMenuItems = [
     desc: "Chef's supreme masterpiece: large crunchy basket overflowing with exotic toppings, dry fruits, rich curd, and chutneys.",
     isBestseller: true,
     tag: "Chef's Signature",
-    image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80",
+    image: "/food/dahichaat.jpg",
   },
 
   // --- BHELPURI ---
