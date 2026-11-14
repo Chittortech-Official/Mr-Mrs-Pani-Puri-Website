@@ -44,13 +44,13 @@ export default function MobileFoodDetailModal({ item, onClose }) {
     >
       {/* Bottom Sheet Container */}
       <div
-        className="w-full max-w-md mx-auto max-h-[88vh] bg-[#FCFBF8] rounded-t-[28px] overflow-hidden flex flex-col shadow-2xl border-t border-[#E8DFD0] animate-slide-up"
+        className="w-full max-w-md mx-auto max-h-[90vh] bg-white rounded-t-3xl overflow-hidden flex flex-col shadow-2xl border-t border-[#F3EDE2] animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Scrollable Content Container */}
-        <div className="overflow-y-auto max-h-[88vh] flex flex-col">
+        <div className="overflow-y-auto max-h-[90vh]">
           {/* 1. Food Image Hero Section */}
-          <div className="relative w-full h-52 xs:h-60 shrink-0 bg-[#F2EDE4] overflow-hidden">
+          <div className="relative w-full h-44 xs:h-52 shrink-0 bg-[#FAF7F2] overflow-hidden">
             <Image
               src={item.image}
               alt={item.name}
@@ -60,20 +60,12 @@ export default function MobileFoodDetailModal({ item, onClose }) {
               priority
             />
 
-            {/* Gradient shadow for top controls visibility */}
-            <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/50 to-transparent pointer-events-none" />
+            {/* Subtle top gradient for controls */}
+            <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black/40 to-transparent pointer-events-none" />
 
-            {/* Top Sheet Drag Indicator */}
-            <div className="absolute top-2.5 inset-x-0 flex justify-center pointer-events-none">
-              <div className="w-10 h-1 bg-white/70 rounded-full shadow-xs backdrop-blur-xs" />
-            </div>
-
-            {/* 5. Subtle 100% Veg Badge on Image */}
-            <div className="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-md px-2 py-1 rounded-md border border-emerald-600/40 shadow-xs flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 border border-emerald-600 flex items-center justify-center rounded-[2px] bg-white">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-              </span>
-              <span className="text-[10px] font-bold tracking-wider text-emerald-800 uppercase">100% Veg</span>
+            {/* Drag Handle Indicator */}
+            <div className="absolute top-2 inset-x-0 flex justify-center pointer-events-none">
+              <div className="w-10 h-1 bg-white/80 rounded-full shadow-xs" />
             </div>
 
             {/* Close Button */}
@@ -81,60 +73,55 @@ export default function MobileFoodDetailModal({ item, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Close details"
-              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md shadow-md z-10 transition-transform active:scale-90"
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md shadow-md z-10 transition-colors"
             >
               <X size={18} />
             </button>
           </div>
 
-          {/* Details Body */}
-          <div className="p-4 xs:p-5 flex-1 flex flex-col justify-between">
-            <div>
-              {/* 3. Category & 5. Veg Row */}
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#9A3412] bg-[#FFEDD5] px-2.5 py-0.5 rounded-full border border-[#FED7AA]">
-                  {item.categoryName}
-                </span>
-                <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                  ● 100% Veg
-                </span>
-              </div>
+          {/* Details Body (Stacked naturally to guarantee zero overflow on small screens) */}
+          <div className="p-4 xs:p-5">
+            {/* 2. Food Name */}
+            <h2
+              id="food-modal-title"
+              className="font-serif font-bold text-xl xs:text-2xl text-[#1F2937] leading-snug mb-1"
+            >
+              {item.name}
+            </h2>
 
-              {/* 2. Food Name & 4. Price Header */}
-              <div className="flex items-start justify-between gap-3 mb-3">
-                <h2
-                  id="food-modal-title"
-                  className="font-serif font-bold text-xl xs:text-2xl text-[#1C1917] leading-snug"
-                >
-                  {item.name}
-                </h2>
-                <div className="text-right shrink-0">
-                  <span className="font-serif text-2xl xs:text-3xl font-black text-[#991B1B]">
-                    ₹{item.price}/-
-                  </span>
-                </div>
-              </div>
+            {/* 3. Category */}
+            <p className="text-xs font-semibold text-[#8B7E74] uppercase tracking-wider mb-2.5">
+              {item.categoryName}
+            </p>
 
-              {/* 6. Product Description */}
-              <div className="bg-white border border-[#EADBCC] rounded-2xl p-3.5 shadow-xs mb-4">
-                <p className="text-xs xs:text-sm text-[#44403C] leading-relaxed font-normal">
-                  {item.desc}
-                </p>
-              </div>
+            {/* 4. Price */}
+            <div className="mb-2.5">
+              <span className="font-serif text-2xl xs:text-3xl font-black text-[#C4161C]">
+                ₹{item.price}/-
+              </span>
             </div>
 
-            {/* 7. Order on WhatsApp Primary CTA */}
-            <div className="pt-1">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.98] text-white text-sm font-bold tracking-wide uppercase transition-all shadow-md shadow-[#25D366]/20"
-              >
-                <MessageCircle size={19} className="shrink-0" />
-                <span>Order on WhatsApp</span>
-              </a>
+            {/* 5. Vegetarian Indicator */}
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-xs font-bold mb-3.5">
+              <span className="w-2 h-2 rounded-full bg-[#22c55e] shrink-0" />
+              <span>100% Veg</span>
             </div>
+
+            {/* 6. Product Description */}
+            <p className="text-xs xs:text-sm text-[#4B5563] leading-relaxed mb-5 font-normal">
+              {item.desc}
+            </p>
+
+            {/* 7. Order on WhatsApp (Primary Action CTA) */}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba59] active:scale-[0.98] text-white text-xs xs:text-sm font-bold tracking-wider uppercase transition-all shadow-md"
+            >
+              <MessageCircle size={18} className="shrink-0" />
+              <span>Order on WhatsApp</span>
+            </a>
           </div>
         </div>
       </div>
