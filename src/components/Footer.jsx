@@ -3,7 +3,15 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { MessageCircle, Phone, MapPin, Heart, ChevronDown } from 'lucide-react';
+import {
+  MessageCircle,
+  Phone,
+  MapPin,
+  Heart,
+  ChevronDown,
+  ShieldCheck,
+  ExternalLink,
+} from 'lucide-react';
 import { siteConfig, getWhatsAppUrl } from '../config/site';
 import { menuCategories } from '../data/menu';
 
@@ -66,69 +74,82 @@ export default function Footer() {
         </svg>
       </div>
 
-      <footer className="bg-[#1F1A18] text-[#FDFBF7] pt-10 pb-28 md:pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          {/* Large Wordmark / Logo at Top */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-white/10">
-            <Link href="/" className="inline-flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl overflow-hidden bg-white border border-white/15 shrink-0">
-                <Image
-                  src="/logo.png"
-                  alt={siteConfig.name}
-                  width={48}
-                  height={48}
-                  className="w-full h-full object-cover"
-                />
+      <footer className="relative bg-gradient-to-b from-[#1F1A18] via-[#1B1614] to-[#14100E] text-[#FDFBF7] pt-10 pb-28 md:pb-12 overflow-hidden">
+        {/* Subtle Warm Glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[480px] h-48 rounded-full bg-[#C4161C]/15 blur-3xl"
+        />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          {/* Top Brand Showcase + Quick Contact Row */}
+          <div className="rounded-3xl bg-white/[0.04] border border-white/10 p-5 sm:p-7 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3">
+              <Link href="/" className="inline-flex items-center gap-3.5">
+                <div className="w-14 h-14 rounded-2xl overflow-hidden bg-white border-2 border-[#F59E0B]/40 shadow-md shrink-0">
+                  <Image
+                    src="/logo.png"
+                    alt={siteConfig.name}
+                    width={56}
+                    height={56}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div>
+                  <h2 className="font-display font-extrabold text-xl sm:text-3xl tracking-tight text-white leading-tight">
+                    {siteConfig.name}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#F59E0B] font-semibold mt-0.5">
+                    {siteConfig.tagline} • {siteConfig.city}
+                  </p>
+                </div>
+              </Link>
+
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#15803D]/20 border border-[#22C55E]/30 text-[#4ADE80] text-[11px] font-bold">
+                <ShieldCheck size={13} />
+                <span>100% Pure Vegetarian • RO Mineral Water</span>
               </div>
-              <div>
-                <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white">
-                  {siteConfig.name}
-                </h2>
-                <p className="text-xs sm:text-sm text-[#F59E0B] font-semibold">
-                  {siteConfig.tagline} • {siteConfig.city}
-                </p>
-              </div>
-            </Link>
+            </div>
 
             {/* Contact Row: WhatsApp, Call, Google Maps */}
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-[#C4161C] hover:bg-[#9E1116] text-white text-xs sm:text-sm font-bold transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2.5 min-h-[44px] rounded-full bg-[#C4161C] hover:bg-[#9E1116] text-white text-xs sm:text-sm font-bold shadow-md shadow-[#C4161C]/25 transition-colors"
               >
-                <MessageCircle size={16} />
+                <MessageCircle size={15} />
                 <span>WhatsApp</span>
               </a>
               <a
                 href={`tel:${siteConfig.primaryPhone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2.5 min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors"
               >
-                <Phone size={15} className="text-[#F59E0B]" />
+                <Phone size={14} className="text-[#F59E0B]" />
                 <span>Call</span>
               </a>
               <a
                 href={siteConfig.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2.5 min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition-colors"
               >
-                <MapPin size={15} className="text-[#F59E0B]" />
-                <span>Google Maps</span>
+                <MapPin size={14} className="text-[#F59E0B]" />
+                <span>Maps</span>
               </a>
             </div>
           </div>
 
-          {/* 4 Columns on Desktop, Accordion on Mobile */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-2 md:gap-8 py-8 border-b border-white/10">
+          {/* 4 Columns on Desktop, Styled Accordion Cards on Mobile */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-2.5 md:gap-8 pb-8 border-b border-white/10">
             {/* Col 1: Menu Links */}
-            <div className="border-b border-white/10 md:border-none">
+            <div className="rounded-2xl bg-white/[0.03] md:bg-transparent border border-white/10 md:border-none px-4 md:px-0">
               <button
                 type="button"
                 onClick={() => toggleCol('menu')}
                 aria-expanded={openCol === 'menu'}
-                className="w-full md:pointer-events-none flex items-center justify-between py-3 md:py-0 md:mb-4 min-h-[44px] md:min-h-0 text-left"
+                className="w-full md:pointer-events-none flex items-center justify-between py-3 md:py-0 md:mb-4 min-h-[46px] md:min-h-0 text-left"
               >
                 <span className="font-display font-bold text-sm uppercase tracking-wider text-[#F59E0B]">
                   Menu
@@ -159,12 +180,12 @@ export default function Footer() {
             </div>
 
             {/* Col 2: Explore Pages */}
-            <div className="border-b border-white/10 md:border-none">
+            <div className="rounded-2xl bg-white/[0.03] md:bg-transparent border border-white/10 md:border-none px-4 md:px-0">
               <button
                 type="button"
                 onClick={() => toggleCol('explore')}
                 aria-expanded={openCol === 'explore'}
-                className="w-full md:pointer-events-none flex items-center justify-between py-3 md:py-0 md:mb-4 min-h-[44px] md:min-h-0 text-left"
+                className="w-full md:pointer-events-none flex items-center justify-between py-3 md:py-0 md:mb-4 min-h-[46px] md:min-h-0 text-left"
               >
                 <span className="font-display font-bold text-sm uppercase tracking-wider text-[#F59E0B]">
                   Explore
@@ -195,12 +216,12 @@ export default function Footer() {
             </div>
 
             {/* Col 3: Visit Us */}
-            <div className="border-b border-white/10 md:border-none">
+            <div className="rounded-2xl bg-white/[0.03] md:bg-transparent border border-white/10 md:border-none px-4 md:px-0">
               <button
                 type="button"
                 onClick={() => toggleCol('visit')}
                 aria-expanded={openCol === 'visit'}
-                className="w-full md:pointer-events-none flex items-center justify-between py-3 md:py-0 md:mb-4 min-h-[44px] md:min-h-0 text-left"
+                className="w-full md:pointer-events-none flex items-center justify-between py-3 md:py-0 md:mb-4 min-h-[46px] md:min-h-0 text-left"
               >
                 <span className="font-display font-bold text-sm uppercase tracking-wider text-[#F59E0B]">
                   Visit Us
@@ -218,8 +239,12 @@ export default function Footer() {
                 }`}
               >
                 <p>{siteConfig.address}</p>
-                <p className="text-xs text-white/60">{siteConfig.hours.morning}</p>
-                <p className="text-xs text-white/60">{siteConfig.hours.evening}</p>
+                <p className="text-xs text-white/65">
+                  Morning: {siteConfig.hours.morning}
+                </p>
+                <p className="text-xs text-white/65">
+                  Evening: {siteConfig.hours.evening}
+                </p>
                 <p className="text-xs font-semibold text-[#F59E0B]">
                   {siteConfig.primaryPhone}
                 </p>
@@ -227,12 +252,12 @@ export default function Footer() {
             </div>
 
             {/* Col 4: Follow Us */}
-            <div>
+            <div className="rounded-2xl bg-white/[0.03] md:bg-transparent border border-white/10 md:border-none px-4 md:px-0">
               <button
                 type="button"
                 onClick={() => toggleCol('follow')}
                 aria-expanded={openCol === 'follow'}
-                className="w-full md:pointer-events-none flex items-center justify-between py-3 md:py-0 md:mb-4 min-h-[44px] md:min-h-0 text-left"
+                className="w-full md:pointer-events-none flex items-center justify-between py-3 md:py-0 md:mb-4 min-h-[46px] md:min-h-0 text-left"
               >
                 <span className="font-display font-bold text-sm uppercase tracking-wider text-[#F59E0B]">
                   Follow Us
@@ -253,27 +278,41 @@ export default function Footer() {
                   href={siteConfig.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-white/85 hover:text-white min-h-[44px]"
+                  className="inline-flex items-center gap-2 text-white/85 hover:text-white min-h-[44px] break-all"
                 >
-                  <InstagramIcon size={17} className="text-[#F59E0B]" />
+                  <InstagramIcon size={17} className="text-[#F59E0B] shrink-0" />
                   <span>{siteConfig.instagramHandle}</span>
                 </a>
                 <p className="text-xs text-white/60 leading-relaxed">
-                  100% Pure Vegetarian Kitchen • RO Purified Mineral Water.
+                  Tag us in your chaat &amp; coffee moments in Chittorgarh!
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Bottom Copyright Line */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/65">
+          {/* Bottom Copyright, Chittorgarh & ChittorTech Credit */}
+          <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/65 text-center md:text-left">
             <p>
               © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
             </p>
+
             <p className="inline-flex items-center gap-1.5 font-medium text-white/85">
               <span>Made with</span>
               <Heart size={13} className="text-[#C4161C] fill-[#C4161C]" />
               <span>in Chittorgarh</span>
+            </p>
+
+            <p className="text-white/75">
+              Developed and Maintained By{' '}
+              <a
+                href="https://chittortech.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-[#F59E0B] hover:text-white hover:underline transition-colors"
+              >
+                <span>ChittorTech</span>
+                <ExternalLink size={11} />
+              </a>
             </p>
           </div>
         </div>

@@ -54,11 +54,6 @@ export default function EventsPage() {
                 <p className="text-xs sm:text-sm font-semibold text-white/90">
                   {stat.label}
                 </p>
-                {stat.isTodo && (
-                  <span className="inline-block mt-1.5 text-[10px] font-bold uppercase tracking-wider text-white/60">
-                    TODO: Verify stat
-                  </span>
-                )}
               </Reveal>
             ))}
           </div>

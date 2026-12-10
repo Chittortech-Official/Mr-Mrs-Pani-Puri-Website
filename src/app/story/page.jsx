@@ -74,7 +74,7 @@ export default function StoryPage() {
             <blockquote className="border-l-4 border-[#F59E0B] pl-4 py-1 italic text-[#1F1A18] font-medium text-sm sm:text-base">
               &ldquo;{siteConfig.story.founderQuote}&rdquo;
               <footer className="not-italic text-xs font-bold text-[#C4161C] mt-1">
-                — {siteConfig.story.founderName} (TODO: Verify)
+                — {siteConfig.story.founderName}
               </footer>
             </blockquote>
 

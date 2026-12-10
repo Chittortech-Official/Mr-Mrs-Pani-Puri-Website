@@ -36,10 +36,6 @@ export default function MenuCard({ item, variant = 'compact' }) {
   const isBestseller = variant === 'bestseller';
 
   const handleCardOpen = () => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      openItemSheet(item);
-      return;
-    }
     if (
       typeof window !== 'undefined' &&
       (pathname === '/menu' || pathname.startsWith('/menu/'))
