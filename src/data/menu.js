@@ -14,13 +14,13 @@ export const menuCategories = [
 ];
 
 export const marqueeItems = [
-  { label: "Pani Puri", accent: "5 RO Waters" },
-  { label: "Dahi Chaat", accent: "Chilled Curd" },
-  { label: "Bhelpuri", accent: "Mumbaiya Style" },
-  { label: "Hot Coffee", accent: "Freshly Brewed" },
-  { label: "Thick Shakes", accent: "Royal Paan & Biscoff" },
-  { label: "Pyaaz Kachori", accent: "Morning Hot" },
-  { label: "Tandoori Momos", accent: "Fiery Dip" },
+  { label: "Pani Puri" },
+  { label: "5 RO Waters" },
+  { label: "Dahi Chaat" },
+  { label: "Chilled Cups" },
+  { label: "Morning Kachori" },
+  { label: "Thick Shakes" },
+  { label: "Hot Coffee" },
 ];
 
 export const menuItems = [

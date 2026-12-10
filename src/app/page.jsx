@@ -65,91 +65,118 @@ export default function HomePage() {
       {/* 1. HERO SECTION */}
       <section
         ref={heroRef}
-        className="relative min-h-[90vh] sm:min-h-[92vh] flex items-end sm:items-center pt-40 pb-20 sm:py-28 overflow-hidden bg-[#1F1A18] text-white"
+        className="relative lg:min-h-[86vh] flex flex-col justify-start lg:justify-center pt-20 pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pt-28 lg:pb-16 overflow-hidden bg-[#1F1A18] text-[#FDFBF7]"
       >
-        <div className="absolute inset-0 overflow-hidden">
-          <Image
-            src="/food/generated/banner_panipuri.jpg"
-            alt="Crispy Pani Puri served with 5 flavored RO mineral waters at Mr Mrs Panipuriwala & Chathouse"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center animate-ken-burns"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1F1A18] via-[#1F1A18]/60 to-black/35 sm:bg-gradient-to-r sm:from-[#1F1A18]/90 sm:via-[#1F1A18]/55 sm:to-transparent" />
-        </div>
-
-        {isDesktop && !prefersReduced && (
-          <motion.div
-            style={{ y: floatY }}
-            aria-hidden="true"
-            className="hidden lg:flex absolute right-14 bottom-24 z-10 items-center gap-3 pointer-events-none"
-          >
-            <div className="p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-xl">
-              <GolgappaSvg className="w-11 h-11 text-[#F59E0B]" />
-            </div>
-          </motion.div>
-        )}
-
-        {/* Rotating Stamp Badge */}
-        <div
-          aria-label={siteConfig.badgeText}
-          className="absolute top-20 right-4 sm:top-28 sm:right-10 z-20 pointer-events-none"
-        >
-          <div className="relative w-16 h-16 sm:w-24 sm:h-24 flex items-center justify-center">
-            <svg
-              viewBox="0 0 100 100"
-              className="w-full h-full animate-spin-slow text-[#F59E0B]"
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full flex flex-col gap-2 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12">
+          {/* Food Image: Full-bleed seamless top background on Mobile, Tall Rounded Showcase on Desktop */}
+          <div className="relative -mx-4 sm:-mx-6 lg:mx-0 lg:order-2 lg:col-span-5">
+            {/* Soft Saffron Glow behind Desktop Image */}
+            <div
               aria-hidden="true"
-            >
-              <defs>
-                <path
-                  id="stampCircle"
-                  d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-                />
-              </defs>
-              <text className="fill-current text-[10.5px] font-bold uppercase tracking-[2.4px]">
-                <textPath href="#stampCircle">
-                  FRESH DAILY • 100% VEG •
-                </textPath>
-              </text>
-            </svg>
-            <span className="absolute w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#C4161C] text-white flex items-center justify-center font-display font-extrabold text-xs shadow-md">
-              VEG
-            </span>
-          </div>
-        </div>
+              className="hidden lg:block absolute -inset-4 rounded-[3rem] bg-[#E8A317]/25 blur-3xl"
+            />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
-          <div className="max-w-2xl">
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: MOTION_EASE }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-wider text-[#F59E0B] mb-5"
+              initial={prefersReduced ? false : { scale: 1.08 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 1.2, ease: MOTION_EASE }}
+              className="relative w-full h-[38svh] min-h-[260px] max-h-[340px] lg:max-h-none lg:h-auto lg:aspect-[4/5] lg:rounded-[2.5rem] overflow-hidden lg:border lg:border-white/15 lg:shadow-2xl"
             >
-              <Sparkles size={14} />
-              <span>Chittorgarh&apos;s Street Food &amp; Café House</span>
+              <Image
+                src={siteConfig.heroImage}
+                alt="Crispy Pani Puri served with 5 flavored RO mineral waters at Mr Mrs Panipuriwala & Chathouse"
+                fill
+                priority
+                sizes="(max-width: 1023px) 100vw, 44vw"
+                className="object-cover object-center brightness-105 contrast-105"
+              />
+              {/* Seamless top & bottom melt into #1F1A18 background on mobile */}
+              <div className="lg:hidden absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#1F1A18] to-transparent" />
+              <div className="lg:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1F1A18] via-[#1F1A18]/75 to-transparent" />
+              {/* Subtle edge scrim on desktop only */}
+              <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#1F1A18]/40 via-transparent to-transparent" />
             </motion.div>
 
-            <h1 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.04] mb-5">
+            {/* Desktop-only Rotating Circular Badge */}
+            <div
+              aria-label={siteConfig.badgeText}
+              className="hidden lg:flex absolute -bottom-5 -left-6 z-20 pointer-events-none"
+            >
+              <div className="relative w-24 h-24 flex items-center justify-center rounded-full bg-[#1F1A18]/85 backdrop-blur-md border border-white/15 shadow-xl">
+                <svg
+                  viewBox="0 0 100 100"
+                  className={`w-full h-full text-[#E8A317] ${
+                    prefersReduced ? '' : 'animate-spin-slow'
+                  }`}
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <path
+                      id="stampCircle"
+                      d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                    />
+                  </defs>
+                  <text className="fill-current text-[10px] font-bold uppercase tracking-[2.4px]">
+                    <textPath href="#stampCircle">
+                      FRESH DAILY • 100% VEG •
+                    </textPath>
+                  </text>
+                </svg>
+                <span className="absolute w-10 h-10 rounded-full bg-[#C4161C] text-white flex items-center justify-center font-display font-extrabold text-xs shadow-md">
+                  VEG
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Text & CTAs — Centered on Mobile, Left-aligned on Desktop */}
+          <div className="relative z-10 -mt-4 lg:mt-0 lg:order-1 lg:col-span-7 max-w-[36rem] mx-auto lg:mx-0 text-center lg:text-left flex flex-col items-center lg:items-start">
+            {/* Brand Badge */}
+            <motion.p
+              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: MOTION_EASE }}
+              className="text-xs font-extrabold uppercase tracking-wider text-[#E8A317] mb-2.5"
+            >
+              Chittorgarh&apos;s Street Food &amp; Café House
+            </motion.p>
+
+            {/* Single Row of Two Pills */}
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.05, ease: MOTION_EASE }}
+              className="flex items-center justify-center lg:justify-start gap-2 mb-4"
+            >
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#15803D] text-white text-xs font-bold">
+                <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                <span>100% Veg</span>
+              </span>
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[#FDFBF7] text-xs font-bold">
+                Fresh Daily
+              </span>
+            </motion.div>
+
+            {/* Masked Word-by-Word Headline (60ms stagger, 600ms total) */}
+            <h1 className="font-display font-extrabold text-[clamp(2.25rem,7vw,3rem)] lg:text-[clamp(3.25rem,5.2vw,5.5rem)] tracking-tight leading-[1.03] mb-3.5">
               {HERO_WORDS.map((word, idx) => (
                 <span
                   key={word + idx}
-                  className="inline-block overflow-hidden mr-3 align-bottom"
+                  className="inline-block overflow-hidden mr-2.5 sm:mr-3.5 align-bottom"
                 >
                   <motion.span
                     initial={
-                      prefersReduced ? false : { y: '100%', opacity: 0 }
+                      prefersReduced ? { opacity: 0 } : { y: '100%', opacity: 0 }
                     }
                     animate={{ y: 0, opacity: 1 }}
                     transition={{
-                      duration: 0.52,
-                      delay: prefersReduced ? 0 : 0.08 + idx * 0.065,
+                      duration: prefersReduced ? 0.3 : 0.3,
+                      delay: prefersReduced ? 0 : idx * 0.06,
                       ease: MOTION_EASE,
                     }}
-                    className={`inline-block ${idx >= 4 ? 'text-[#F59E0B]' : 'text-white'
-                      }`}
+                    className={`inline-block ${
+                      idx >= 4 ? 'text-[#E8A317]' : 'text-[#FDFBF7]'
+                    }`}
                   >
                     {word}
                   </motion.span>
@@ -157,35 +184,36 @@ export default function HomePage() {
               ))}
             </h1>
 
+            {/* Concise Subline */}
             <motion.p
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.45, ease: MOTION_EASE }}
-              className="text-base sm:text-lg text-white/85 max-w-xl leading-relaxed mb-8"
+              transition={{ duration: 0.4, delay: 0.35, ease: MOTION_EASE }}
+              className="text-sm sm:text-lg text-[#FDFBF7]/90 leading-snug mb-6 max-w-lg line-clamp-2"
             >
-              Handcrafted Pani Puri with 5 RO mineral waters, Royal Dahi Chaats,
-              morning Jodhpur Kachoris, and artisan cold coffees — served fresh
-              daily at Fawwara Chowk.
+              Crispy Pani Puri with 5 RO waters, Royal Dahi Chaats &amp; artisan
+              café drinks at Fawwara Chowk.
             </motion.p>
 
+            {/* CTA Group (Fades in after headline finishes) */}
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.55, ease: MOTION_EASE }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5"
+              transition={{ duration: 0.35, delay: 0.52, ease: MOTION_EASE }}
+              className="w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3"
             >
               <a
                 href={whatsappOrderUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-full bg-[#C4161C] hover:bg-[#9E1116] text-white font-bold text-base shadow-xl shadow-[#C4161C]/30 transition-all active:scale-[0.97] btn-shine"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 h-[52px] rounded-full bg-[#C4161C] hover:bg-[#9E1116] text-white font-bold text-base shadow-xl shadow-[#C4161C]/35 transition-all active:scale-[0.97] btn-shine focus-visible:outline-[#E8A317]"
               >
                 <MessageCircle size={19} />
                 <span>Order on WhatsApp</span>
               </a>
               <Link
                 href="/menu"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-white/12 hover:bg-white/22 backdrop-blur-md border border-white/30 text-white font-bold text-base transition-all active:scale-[0.97]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 h-[52px] rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-[#FDFBF7]/45 text-[#FDFBF7] font-bold text-base transition-all active:scale-[0.97] focus-visible:outline-[#E8A317]"
               >
                 <span>Explore Menu</span>
                 <ArrowRight size={18} />

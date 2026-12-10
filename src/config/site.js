@@ -6,6 +6,8 @@ export const siteConfig = {
   tagline: "Authentic Street Food • Chaat • Café",
   city: "Chittorgarh, Rajasthan",
   badgeText: "Fresh Daily · 100% Veg",
+  // TODO: Replace hero image with a real, well-lit photo of chaat being assembled (1600px wide, WebP).
+  heroImage: "/food/panipuri.jpg",
   servedFreshAt: "Fawwara Chowk Counter, Chittorgarh",
 
   whatsappNumber: "919119169333",
